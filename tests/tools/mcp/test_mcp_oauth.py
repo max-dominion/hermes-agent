@@ -314,7 +314,7 @@ class TestOAuthProvider:
 
         monkeypatch.setenv("HERMES_HOME", str(tmp_path))
         _set_interactive_stdin(monkeypatch)
-        provider = build_oauth_auth("supabase", "https://mcp.supabase.com/mcp")
+        provider = MCPOAuthManager().get_or_build_provider("supabase", "https://mcp.supabase.com/mcp", None)
         assert provider is not None
         provider.context.current_tokens = OAuthToken(
             access_token="old-access", token_type="Bearer",
