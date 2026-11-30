@@ -446,7 +446,7 @@ def _resolve_key_policy(adapter, data):
     for policy in getattr(adapter, '_key_policies', None) or ():
         if policy.name == name:
             return policy
-    raise RuntimeStoreError('permission_denied')
+    raise AuthorityRefusal('permission_denied')
 
 
 def _api_observers(authority, session_id):

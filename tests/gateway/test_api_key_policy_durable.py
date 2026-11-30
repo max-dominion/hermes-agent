@@ -3,7 +3,7 @@ import pytest
 
 from gateway.platforms import api_server_key_policy as kp
 from gateway.session_api_turn import admit_api_turn, prepare_api_execution
-from hermes_state_runtime import RuntimeStoreError
+from persistence.core.errors import AuthorityRefusal
 
 KEY = "v" * 40
 
@@ -43,5 +43,5 @@ def test_removed_policy_fails_closed_at_execution(api, owner, monkeypatch):
     finally:
         kp._api_request_key_policy.reset(token)
     api._key_policies = []  # config changed / key rotated away before the turn ran
-    with pytest.raises(RuntimeStoreError):
+    with pytest.raises(AuthorityRefusal):
         prepare_api_execution(owner, ref, row["payload"])
