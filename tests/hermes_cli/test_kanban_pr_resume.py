@@ -71,6 +71,8 @@ def test_resume_keeps_auth_cooldown_dispatch_and_legacy_fences(board, monkeypatc
         # Error-state fixtures affect this isolated native board only.
         with kb.write_txn(conn):
             conn.execute('UPDATE tasks SET last_failure_error = ? WHERE id = ?', ('401 unauthorized', tid))
+            # Upstream #550 judges the latest ended run's own error, not the stale stamp alone.
+            conn.execute('UPDATE task_runs SET error = ? WHERE task_id = ?', ('401 unauthorized', tid))
         assert kbd.check_respawn_guard(conn, tid) == 'blocker_auth'
         with kb.write_txn(conn):
             conn.execute('UPDATE tasks SET last_failure_error = NULL WHERE id = ?', (tid,))
